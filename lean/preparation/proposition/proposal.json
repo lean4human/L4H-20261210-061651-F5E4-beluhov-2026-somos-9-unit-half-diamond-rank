@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sequence $s:\\mathbb Z\\to\\mathbb C$ has $s_0=\\cdots=s_8=1$ and satisfies\n\n$$\ns_t s_{t+9}\n= s_{t+1}s_{t+8}+s_{t+2}s_{t+7}+s_{t+3}s_{t+6}+s_{t+4}s_{t+5}\n\\qquad(t\\in\\mathbb Z).\n$$",
+      "id": "unit-seed-recurrence",
+      "lean_fragment": "def beluhovIsUnitSomos9 (s : ℤ → ℂ) : Prop :=\n  (∀ j : Fin 9, s (j.val : ℤ) = 1) ∧\n  (∀ i : ℤ, s i ≠ 0) ∧\n  ∀ i : ℤ, s i * s (i + 9) =\n    s (i + 1) * s (i + 8) + s (i + 2) * s (i + 7) +\n      s (i + 3) * s (i + 6) + s (i + 4) * s (i + 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The seed and recurrence determine a unique sequence with no zero terms. Forward and backward recursion starting from the seed give positive real terms.",
+      "id": "nonzero-and-bilateral-sequence",
+      "lean_fragment": "(∀ i : ℤ, s i ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outer-product matrix $s\\times s$ has entry $s_u s_v$ at $(u,v)$.",
+      "id": "outer-product",
+      "lean_fragment": "s ((d i + e j) / 2) * s ((e j - d i) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For size $k$, choose integer diagonal offsets $d_0,\\ldots,d_{k-1}$ and anti-diagonal offsets $e_0,\\ldots,e_{k-1}$. Each list has pairwise distinct entries, and $d_i\\equiv e_j\\pmod{2}$ for all $i,j$. In at least one of the two lists all entries are congruent modulo $4$. These conditions define the admissible offsets.",
+      "id": "admissible-offsets",
+      "lean_fragment": "Function.Injective d ∧ Function.Injective e ∧\n      (∀ i j, d i % 2 = e j % 2) ∧\n      ((∀ i j, d i % 4 = d j % 4) ∨ (∀ i j, e i % 4 = e j % 4)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their half-diamond submatrix $M$ has entries\n\n$$\nM_{ij}=s_{(d_i+e_j)/2}\\,s_{(e_j-d_i)/2}.\n$$",
+      "id": "half-diamond-matrix",
+      "lean_fragment": "noncomputable def beluhovSomos9HalfDiamondMinor {k : ℕ}\n    (s : ℤ → ℂ) (d e : Fin k → ℤ) : ℂ :=\n  (Matrix.of fun i j : Fin k =>\n    s ((d i + e j) / 2) * s ((e j - d i) / 2)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s$ be the unit Somos sequence of order $9$. Is the half-diamond rank of $s\\times s$ infinite? Equivalently, for every positive integer $k$, do admissible offsets of size $k$ exist for which $\\det M\\ne 0$, with $M$ as defined below?",
+      "id": "infinite-half-diamond-rank",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ s : ℤ → ℂ, beluhovIsUnitSomos9 s →\n    ∀ r : ℕ, ∃ d e : Fin (r + 1) → ℤ,\n      Function.Injective d ∧ Function.Injective e ∧\n      (∀ i j, d i % 2 = e j % 2) ∧\n      ((∀ i j, d i % 4 = d j % 4) ∨ (∀ i j, e i % 4 = e j % 4)) ∧\n      beluhovSomos9HalfDiamondMinor s d e ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a9cfcb39b7fe4623b129d05d564eb0abe131a80",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the two-sided unit recurrence and all admissible half-diamond determinants explicit. Proving it would establish infinite half-diamond rank. Disproving it would establish that some positive size has all admissible minors zero.",
+      "credit": "Nikolai Beluhov posed the unit-sequence question in Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, Section 10, p. 23, second question. His opening paragraph reports finite-field computations giving a lower bound above 2500 for the unit sequence.",
+      "motivation": "Beluhov proves a half-diamond rank bound of 4 for nonzero-term Somos sequences of order seven in Theorem 3, p. 4. Section 10 asks whether the half-diamond rank is infinite even for the fixed unit sequence of order nine.",
+      "statement": "Let $s$ be the unit Somos sequence of order $9$. Is the half-diamond rank of $s\\times s$ infinite? Equivalently, for every positive integer $k$, do admissible offsets of size $k$ exist for which $\\det M\\ne 0$, with $M$ as defined below?",
+      "title": "Infinite half-diamond rank of the unit Somos sequence of order nine"
+    },
+    "zh": {
+      "contribution": "冻结目标明确双向单位 Somos 递推及所有允许的半菱形子式。证明目标将确立半菱形秩无穷，否证目标将确立存在某个正大小使所有允许的对应子式为零。",
+      "credit": "问题由 Nikolai Beluhov 在 Diamond Determinants and Somos Sequences（arXiv:2602.24239v2）第10节第23页第二问提出。同页首段报告有限域计算所得九阶单位序列半菱形秩超过2500的结果。",
+      "motivation": "原论文第4页定理3证明各项非零的七阶 Somos 序列半菱形秩至多为4。作者在第10节追问九阶单位序列的半菱形秩是否无穷，从而考察高阶固定初值与系数下有限秩性质的适用范围。",
+      "statement": "设 $s$ 是九阶单位 Somos 序列。$s\\times s$ 的半菱形秩是否无穷？等价地，对每个正整数 $k$，能否选出大小为 $k$ 的允许偏移量，使下文定义的矩阵 $M$ 满足 $\\det M\\ne 0$？",
+      "title": "九阶单位 Somos 序列的半菱形秩是否无穷"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061651-F5E4-beluhov-2026-somos-9-unit-half-diamond-rank",
+  "review_scope": {
+    "boundary_cases": "The seed includes indices zero through eight and the recurrence is required for every integer, including negative indices. Each offset pair may be negative and same-parity division is exact. r=0 represents a one-by-one minor.",
+    "correspondence": {
+      "conclusion": "For every positive size there exist admissible offsets such that the resulting complex determinant is nonzero. This is the affirmative proposition of the open question.",
+      "correspondence": "The universal sequence predicate identifies the unique unit sequence. The offset conditions are exactly the paper definition and integer division is exact at every permitted intersection. Negating finite half-diamond rank gives the universal nonzero-minor assertion.",
+      "definitions": "Section 2, pp. 4–6 supplies equation (S), the unit coefficients and seed, the two-sided integer indexing, the diagonal and anti-diagonal intersection, admissible offsets and the half-diamond rank definition.",
+      "hypotheses": "There is a single complex-valued bilateral sequence with all coefficients and all nine seed entries one and no zero terms. The two offset lists are injective, have common parity and at least one is constant modulo four.",
+      "reviewer": "site-review-OeXDCRHm-BbQ_Hhsg9Obmmzk10QrMOb1d-joKIpPpPs",
+      "scope": "Only the unit sequence of order nine is covered by this entry. The master sequence, order-eight rank questions, higher orders and the Gale–Robinson conjectures have distinct coordinates in the paper.",
+      "source_statement": "The unit clause of the second question in Section 10, p. 23, asks whether the order-nine unit sequence has infinite half-diamond rank, with s times s understood by the preceding paragraph."
+    },
+    "dependencies": "The target imports Mathlib.Data.Complex.Basic and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. The interpretation uses the recurrence, integer congruences and the usual determinant. Target elaboration and admission remain to be established by the service.",
+    "domains": "Sequences have domain ℤ and codomain ℂ. Offset lists are finite maps from Fin (r+1) into ℤ and the determinant is of a finite complex square matrix. The natural r spans every positive size by adding one.",
+    "nonvacuity": "The positive all-one seed permits forward and backward recursion without zero denominators, as stated on p. 5, so the universal sequence antecedent is inhabited and uniquely specifies the unit sequence. Admissible offsets exist for each size.",
+    "preparer": "site-publication-9a9cfcb39b7fe4623b129d05d564eb0abe131a80",
+    "reviewer": "site-review-OeXDCRHm-BbQ_Hhsg9Obmmzk10QrMOb1d-joKIpPpPs",
+    "source_sha256": "e474d0d3ba8d3308261cae133c4a67ead6ea209c012c7ee0350f6c0d1649a916",
+    "target_digest": "5b8967a099254fe37f5d29752c8deeee4fefdd22213f762db761be0d23ca879f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "§10, printed and PDF p. 23, second paragraph, second question, unit-sequence clause.",
+    "path": "README.md",
+    "prior_credit": "Beluhov posed this question in §10, p. 23, and reported a finite-field computation placing the half-diamond rank of this unit sequence above $2500$.",
+    "revision": "9a9cfcb39b7fe4623b129d05d564eb0abe131a80",
+    "sha256": "e474d0d3ba8d3308261cae133c4a67ead6ea209c012c7ee0350f6c0d1649a916"
+  },
+  "source_digest": "e474d0d3ba8d3308261cae133c4a67ead6ea209c012c7ee0350f6c0d1649a916",
+  "sources": {
+    "README.md": {
+      "sha256": "e474d0d3ba8d3308261cae133c4a67ead6ea209c012c7ee0350f6c0d1649a916"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The four coefficients and all nine seed entries are one. -/\ndef beluhovIsUnitSomos9 (s : ℤ → ℂ) : Prop :=\n  (∀ j : Fin 9, s (j.val : ℤ) = 1) ∧\n  (∀ i : ℤ, s i ≠ 0) ∧\n  ∀ i : ℤ, s i * s (i + 9) =\n    s (i + 1) * s (i + 8) + s (i + 2) * s (i + 7) +\n      s (i + 3) * s (i + 6) + s (i + 4) * s (i + 5)\n\n/-- The minor at diagonal offsets d and anti-diagonal offsets e of the same parity. -/\nnoncomputable def beluhovSomos9HalfDiamondMinor {k : ℕ}\n    (s : ℤ → ℂ) (d e : Fin k → ℤ) : ℂ :=\n  (Matrix.of fun i j : Fin k =>\n    s ((d i + e j) / 2) * s ((e j - d i) / 2)).det\n\n/-- Every positive size admits a nonzero half-diamond minor. -/\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℤ → ℂ, beluhovIsUnitSomos9 s →\n    ∀ r : ℕ, ∃ d e : Fin (r + 1) → ℤ,\n      Function.Injective d ∧ Function.Injective e ∧\n      (∀ i j, d i % 2 = e j % 2) ∧\n      ((∀ i j, d i % 4 = d j % 4) ∨ (∀ i j, e i % 4 = e j % 4)) ∧\n      beluhovSomos9HalfDiamondMinor s d e ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "5b8967a099254fe37f5d29752c8deeee4fefdd22213f762db761be0d23ca879f"
+  },
+  "target_id": "proposition"
+}
