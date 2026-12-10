@@ -24,6 +24,30 @@
           "value": "定理 3 给出各项非零的七阶 Somos 序列的半菱形秩统一上界 $4$。本题询问在九阶且系数和初值均固定为 $1$ 时，半菱形秩是否存在有限上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed includes indices zero through eight and the recurrence is required for every integer, including negative indices. Each offset pair may be negative and same-parity division is exact. r=0 represents a one-by-one minor.",
+        "correspondence": {
+          "conclusion": "For every positive size there exist admissible offsets such that the resulting complex determinant is nonzero. This is the affirmative proposition of the open question.",
+          "correspondence": "The universal sequence predicate identifies the unique unit sequence. The offset conditions are exactly the paper definition and integer division is exact at every permitted intersection. Negating finite half-diamond rank gives the universal nonzero-minor assertion.",
+          "definitions": "Section 2, pp. 4–6 supplies equation (S), the unit coefficients and seed, the two-sided integer indexing, the diagonal and anti-diagonal intersection, admissible offsets and the half-diamond rank definition.",
+          "hypotheses": "There is a single complex-valued bilateral sequence with all coefficients and all nine seed entries one and no zero terms. The two offset lists are injective, have common parity and at least one is constant modulo four.",
+          "reviewer": "site-review-OeXDCRHm-BbQ_Hhsg9Obmmzk10QrMOb1d-joKIpPpPs",
+          "scope": "Only the unit sequence of order nine is covered by this entry. The master sequence, order-eight rank questions, higher orders and the Gale–Robinson conjectures have distinct coordinates in the paper.",
+          "source_statement": "The unit clause of the second question in Section 10, p. 23, asks whether the order-nine unit sequence has infinite half-diamond rank, with s times s understood by the preceding paragraph."
+        },
+        "dependencies": "The target imports Mathlib.Data.Complex.Basic and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. The interpretation uses the recurrence, integer congruences and the usual determinant. Target elaboration and admission remain to be established by the service.",
+        "domains": "Sequences have domain ℤ and codomain ℂ. Offset lists are finite maps from Fin (r+1) into ℤ and the determinant is of a finite complex square matrix. The natural r spans every positive size by adding one.",
+        "evidence": {
+          "audit_sha256": "29c4793bf04c22785ee25ddf419fa4c229f07c2f60261381db3fbd16f61edd20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4808c851ad34cbdeb91ed909162ac7616b9960f0cb1402c2d328d5f3c38ae12"
+        },
+        "nonvacuity": "The positive all-one seed permits forward and backward recursion without zero denominators, as stated on p. 5, so the universal sequence antecedent is inhabited and uniquely specifies the unit sequence. Admissible offsets exist for each size.",
+        "preparer": "site-publication-9a9cfcb39b7fe4623b129d05d564eb0abe131a80",
+        "reviewer": "site-review-OeXDCRHm-BbQ_Hhsg9Obmmzk10QrMOb1d-joKIpPpPs",
+        "source_sha256": "e474d0d3ba8d3308261cae133c4a67ead6ea209c012c7ee0350f6c0d1649a916",
+        "target_digest": "5b8967a099254fe37f5d29752c8deeee4fefdd22213f762db761be0d23ca879f"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "9a9cfcb39b7fe4623b129d05d564eb0abe131a80",
         "sha256": "e474d0d3ba8d3308261cae133c4a67ead6ea209c012c7ee0350f6c0d1649a916"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b8967a099254fe37f5d29752c8deeee4fefdd22213f762db761be0d23ca879f"
     }
   }

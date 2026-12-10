@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recurrence applies at negative indices as well as zero and positive indices. Fin 9 includes both endpoints of the seed interval.",
+      "clause": "unit-seed-recurrence",
+      "conclusion": "The definition beluhovIsUnitSomos9 conjoins the seed equalities, nonvanishing, and the full quadratic recurrence to identify the intended sequence.",
+      "definitions": "Equation (S) on p. 4 at n = 9 has four summands with index pairs (1,8), (2,7), (3,6), (4,5), all with unit coefficients.",
+      "dependencies": "This correspondence uses the complex field and integer arithmetic. It is independent of the determinant and of the open rank assertion.",
+      "hypotheses": "The domain is the whole integer line and the codomain is the complex numbers. All nine initial values equal one, as specified on p. 5.",
+      "nonvacuity": "Positive seed values and positive unit coefficients make forward and backward division by the already determined positive endpoint possible at each step.",
+      "quantifiers": "Fin 9 ranges over precisely the seed indices 0 through 8, and the recurrence quantifies over every integer index, as in Section 2.",
+      "scope_and_credit": "Beluhov Section 2, pp. 4–5, supplies (S) and the unit-sequence definition. The four terms are its literal order-nine specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Moving left first determines s at index -1 from the nine known seed entries. Moving right first determines s at index 9 by the same recurrence.",
+      "clause": "nonzero-and-bilateral-sequence",
+      "conclusion": "There exists exactly one sequence meeting these conditions. Thus quantifying over every satisfying sequence is equivalent to discussing that fixed unit sequence.",
+      "definitions": "Section 2 defines the unit sequence using two-sided recursion and states that every term is a positive real, which in particular is nonzero in the complex field.",
+      "dependencies": "Uniqueness follows by solving (S) for the new endpoint in either direction, using a nonzero known endpoint. No assumption about rank enters this argument.",
+      "hypotheses": "The all-one seed and coefficient tuple supply the positive starting data, and nonvanishing is the side condition that allows inversion in both directions.",
+      "nonvacuity": "At every step the numerator is a sum of four positive products and the denominator is positive, so both recursions continue indefinitely with no zero encountered.",
+      "quantifiers": "The nonzero conjunct holds for every i in the integers, and the target universally quantifies s satisfying all parts of the unit-sequence definition.",
+      "scope_and_credit": "The positivity and uniqueness conventions are stated by Beluhov on p. 5. The audit uses those facts only to identify the sequence in the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All integer position pairs, including negative coordinates and equal coordinates, are present because the sequence is indexed by the whole integer line.",
+      "clause": "outer-product",
+      "conclusion": "At an admissible intersection the Lean function multiplies the value at its first coordinate by the value at its second coordinate, which is exactly the entry of the outer product.",
+      "definitions": "Section 1, p. 2 defines s times t by s_i t_j at position (i,j). Taking t equal to s gives the product of the two values used in the Lean minor.",
+      "dependencies": "The entry construction uses ordinary complex multiplication and the integer intersection coordinates from Section 2, p. 6.",
+      "hypotheses": "The same sequence s satisfying the unit predicate is used in both factors. No conjugation, independent second sequence, or matrix multiplication occurs.",
+      "nonvacuity": "For instance the position (0,0) has value one by the fixed seed and is available in the outer-product matrix.",
+      "quantifiers": "The matrix s times s has one entry for each pair of integer indices u and v, so its ambient position set is the full Cartesian product of the integer line with itself.",
+      "scope_and_credit": "The paper uses the shorthand rank of s for rank of s times s on p. 23. This clause is the specialization of the matrix definition on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the pairwise constraints within a list hold automatically, and the cross parity still matters. Negative offsets obey the same congruence conditions.",
+      "clause": "admissible-offsets",
+      "conclusion": "These conditions are precisely the half-diamond offset choices on p. 6. All positions exist in the ambient matrix on the integer line, so no extra bounds are needed.",
+      "definitions": "The two injectivity conditions express the pairwise distinct diagonal and anti-diagonal offsets. Equality of residues modulo two means every intersection is an integer pair.",
+      "dependencies": "Integer congruence is expressed by equality of remainders with positive moduli 2 and 4. Finite injections encode arbitrary distinct offsets without imposing contiguity or ordering.",
+      "hypotheses": "The two alternatives quantify all pairs within one offset list and require equality modulo four. Either list may satisfy this stronger condition, and both may satisfy it.",
+      "nonvacuity": "For any size the two lists of offsets 4i and 2j are admissible by injectivity and congruence. Admissibility alone does not require a particular determinant value.",
+      "quantifiers": "For each positive size r+1, two maps from Fin (r+1) to the integers are existentially chosen. The parity condition ranges over every cross pair of indices.",
+      "scope_and_credit": "Beluhov p. 6 defines half-diamond submatrices by an inclusive choice of the stronger condition on at least one sequence. The target contains both cases and arbitrary offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even numerators may be negative, but exact division by two gives the same integer coordinate. The target uses only positive dimensions although the helper also has a size-zero argument.",
+      "clause": "half-diamond-matrix",
+      "conclusion": "Matrix.of constructs the square submatrix of the outer product at these intersections. Taking its determinant is the half-diamond minor used in the target.",
+      "definitions": "The intersection of the diagonal u-v=d_i and anti-diagonal u+v=e_j is ((d_i+e_j)/2,(e_j-d_i)/2), as given in the paper on p. 6.",
+      "dependencies": "Matrix.of and determinant are the imported Mathlib matrix operations over complex numbers. The coordinate formula follows by solving the two integer linear equations.",
+      "hypotheses": "The ambient sequence is defined everywhere on the integers. The parity assumptions in the target ensure both numerators are even and the integer divisions are exact.",
+      "nonvacuity": "The choice d=e=0 at size one gives the entry s_0 s_0=1, so the construction directly agrees with the seed in the smallest nonempty case.",
+      "quantifiers": "The Lean matrix is indexed by Fin k in each dimension, with one entry for each pair i,j of offset indices, and its determinant is over the complex field.",
+      "scope_and_credit": "This is the literal intersection and determinant definition in Section 2, p. 6. The helper is applied under the admissibility conditions of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=0 tests size one and cannot be lost by an off-by-one shift. All further natural r are included and no finite computational cutoff is imposed.",
+      "clause": "infinite-half-diamond-rank",
+      "conclusion": "Negating the finite-rank existence condition gives precisely a nonzero minor for every positive size. The chosen positive proposition answers the question in Section 10.",
+      "definitions": "The half-diamond rank on p. 6 is the smallest nonnegative r for which all minors of size r+1 vanish. Its infinitude is the negation of existence of such an r.",
+      "dependencies": "The equivalence is obtained directly from the definition of half-diamond rank using classical quantifier negation. No monotonicity result or finite-field computation is needed.",
+      "hypotheses": "The hypotheses fix the unit Somos data, and the witnesses include both list injectivity, cross parity, and the inclusive modulo-four condition.",
+      "nonvacuity": "The unique positive bilateral sequence exists by the construction on p. 5, and admissible offset choices exist for every size. Thus the universal question is substantive.",
+      "quantifiers": "The target quantifies every unit-sequence realization and every natural r, and then requires actual admissible maps of size r+1 with nonzero determinant.",
+      "scope_and_credit": "Beluhov asks this in the second question of Section 10 on p. 23. The unit and master cases are distinct. The reported bound above 2500 is finite computational evidence only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4808c851ad34cbdeb91ed909162ac7616b9960f0cb1402c2d328d5f3c38ae12",
+  "repository": "lean4human/L4H-20261210-061651-F5E4-beluhov-2026-somos-9-unit-half-diamond-rank",
+  "reviewer_operation": "site-review-OeXDCRHm-BbQ_Hhsg9Obmmzk10QrMOb1d-joKIpPpPs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete unit-sequence clause on p. 23 is accounted for by the order-nine specialization of (S), existence and uniqueness of the bilateral nonzero unit sequence on pp. 4–5, the outer-product definition on p. 2, the exact admissibility and intersection definitions on p. 6, and the quantifier negation of finite half-diamond rank on p. 6. The neighboring master-sequence clause concerns independent indeterminates, and the other orders and Gale–Robinson conjectures are separate questions. The computation above 2500 is bounded evidence and does not settle the infinite-rank question.",
+  "source_digest": "e474d0d3ba8d3308261cae133c4a67ead6ea209c012c7ee0350f6c0d1649a916",
+  "target_id": "proposition"
+}
